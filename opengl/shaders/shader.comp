@@ -1,0 +1,22 @@
+
+#version 430 core
+
+layout (local_size_x = 32, local_size_y = 32, local_size_z = 1) in;
+
+layout(rgba32f, binding = 0) uniform image2D imageOutput;
+
+layout (location = 0) uniform float time;
+layout (location = 1) uniform float speed;
+layout (location = 2) uniform float textureWidth;
+
+void main()
+{
+    vec4 colour = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    ivec2 texelCoord = ivec2(gl_GlobalInvocationID.xy);
+
+    colour.r = mod(float(texelCoord.x) + time * speed, textureWidth) / (gl_NumWorkGroups.x * gl_WorkGroupSize.x);
+	colour.g = float(texelCoord.y)/(gl_NumWorkGroups.y * gl_WorkGroupSize.y);
+
+	imageStore(imageOutput, texelCoord, colour);
+}
+
