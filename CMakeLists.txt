@@ -7,6 +7,9 @@ project (compute
     DESCRIPTION "Compute Shader Applications"
 )
 
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -29,5 +32,6 @@ target_link_options(compute_compiler_flags
 )
 
 add_subdirectory(opengl)
+add_subdirectory(vulkan)
 
 

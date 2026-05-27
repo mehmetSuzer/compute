@@ -2,7 +2,7 @@
 find_package(OpenGL REQUIRED)
 
 add_executable(opengl
-    opengl.cpp
+    main.cpp
     glad/glad.c
     glad/glad.h
     glad/khrplatform.h

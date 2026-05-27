@@ -157,6 +157,7 @@ int main()
     delete texture;
     delete screenQuad;
 
+    glfwDestroyWindow(window);
     glfwTerminate();
     return 0;
 }
