@@ -812,8 +812,11 @@ void Renderer::CreateComputeDescriptorSetLayout()
 
 void Renderer::DestroyComputeDescriptorSetLayout()
 {
-    vkDestroyDescriptorSetLayout(m_device, m_computeDescriptorSetLayout, nullptr);
-    m_computeDescriptorSetLayout = VK_NULL_HANDLE;
+    if (m_computeDescriptorSetLayout != VK_NULL_HANDLE)
+    {
+        vkDestroyDescriptorSetLayout(m_device, m_computeDescriptorSetLayout, nullptr);
+        m_computeDescriptorSetLayout = VK_NULL_HANDLE;
+    }
 }
 
 void Renderer::CreateComputePipeline(const std::string& computeShaderPath)
@@ -872,8 +875,11 @@ void Renderer::CreateCommandPool()
 
 void Renderer::DestroyCommandPool()
 {
-    vkDestroyCommandPool(m_device, m_commandPool, nullptr);
-    m_commandPool = VK_NULL_HANDLE;
+    if (m_commandPool != VK_NULL_HANDLE)
+    {
+        vkDestroyCommandPool(m_device, m_commandPool, nullptr);
+        m_commandPool = VK_NULL_HANDLE;
+    }
 }
 
 uint32_t Renderer::FindMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties)
@@ -1140,9 +1146,12 @@ void Renderer::CreateDescriptorPool()
 
 void Renderer::DestroyDescriptorPool()
 {
-    vkDestroyDescriptorPool(m_device, m_descriptorPool, nullptr);
-    m_descriptorPool = VK_NULL_HANDLE;
-    m_computeDescriptorSets.clear();
+    if (m_descriptorPool != VK_NULL_HANDLE)
+    {
+        vkDestroyDescriptorPool(m_device, m_descriptorPool, nullptr);
+        m_descriptorPool = VK_NULL_HANDLE;
+        m_computeDescriptorSets.clear();
+    }
 }
 
 void Renderer::CreateComputeDescriptorSets()

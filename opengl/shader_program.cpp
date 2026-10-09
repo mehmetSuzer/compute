@@ -2,6 +2,7 @@
 #include <fstream>
 #include <sstream>
 #include "glad/glad.h"
+#include "error.hpp"
 #include <glm/gtc/type_ptr.hpp>
 #include "shader_program.hpp"
 
@@ -98,6 +99,7 @@ void ShaderProgram::Validate() const
 int ShaderProgram::GetUniformLocation(const char* uniform) const
 {
     const GLint location = glGetUniformLocation(m_ID, uniform);
+    glCheckErrors();
     assert(location != -1);
     return location;
 }

@@ -6,6 +6,8 @@ add_executable(opengl
     glad/glad.c
     glad/glad.h
     glad/khrplatform.h
+    error.hpp
+    error.cpp
     vertex.hpp
     vertex.cpp
     mesh.hpp

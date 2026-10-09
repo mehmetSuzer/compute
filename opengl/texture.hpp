@@ -11,5 +11,8 @@ public:
 
     ~Texture() noexcept;
 
-    void Bind(unsigned int unit) const noexcept;
+    // void Bind(unsigned int unit) const noexcept;
+
+    void BindImage(unsigned int unit) const noexcept;
+    void BindSampler(unsigned int unit) const noexcept;
 };

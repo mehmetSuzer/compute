@@ -5,6 +5,7 @@
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
 
+#include "error.hpp"
 #include "mesh.hpp"
 #include "texture.hpp"
 #include "shader_program.hpp"
@@ -84,6 +85,7 @@ int main()
 
     constexpr int textureWidth  = windowWidth;
     constexpr int textureHeight = windowHeight;
+    constexpr int textureUnit = 0;
     Texture* texture = new Texture(textureWidth, textureHeight);
 
     const std::vector<Vertex> vertices = {
@@ -133,19 +135,20 @@ int main()
         constexpr unsigned int computeGlobalSizeZ = 1u;
 
         computeProgram->Use();
+        texture->BindImage(textureUnit);
         computeProgram->SetUniform("time", static_cast<float>(currentTime));
         computeProgram->SetUniform("speed", 128.0f);
         computeProgram->SetUniform("textureWidth", static_cast<float>(textureWidth));
+        
         glDispatchCompute(computeGlobalSizeX, computeGlobalSizeY, computeGlobalSizeZ);
+        glCheckErrors();
 
         glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
-
         glClear(GL_COLOR_BUFFER_BIT);
 
         renderProgram->Use();
-        constexpr unsigned int textureUnit = 0u;
         renderProgram->SetUniform("sampler", textureUnit);
-        texture->Bind(textureUnit);
+        texture->BindSampler(textureUnit);
         screenQuad->Draw();
 
         glfwSwapBuffers(window);
